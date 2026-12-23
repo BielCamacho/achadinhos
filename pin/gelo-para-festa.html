@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quantos kg de gelo por pessoa para uma festa | Achadinhos Baratos</title>
+<title>Calculadora de gelo para festa: kg por pessoa | Achadinhos Baratos</title>
 <meta name="description" content="Comece com 1 kg de gelo por pessoa em dia quente. Tabela de 10 a 50 convidados, em quilos e sacos de 5 kg, e quando comprar mais.">
 <link rel="canonical" href="https://bielcamacho.github.io/achadinhos/pin/gelo-para-festa.html">
 <link rel="icon" href="../img/logo.png">
@@ -16,6 +16,29 @@
   <p><a href="../">Guias</a> › Gelo para festa</p>
   <h1>Quantos kg de gelo por pessoa comprar para uma festa</h1>
   <p>Para começar a conta, pense em 1 kg de gelo por pessoa quando o gelo vai gelar as bebidas num dia quente. É uma estimativa de planejamento, não uma regra: sol direto, festa longa e bebida comprada quente pedem mais, e há quem calcule até 1,5 kg.</p>
+  <h2>Calcule o seu gelo</h2>
+  <p><label>Quantas pessoas? <input id="pessoas" type="number" min="1" max="500" value="20" inputmode="numeric" style="font-size:18px;width:90px;padding:8px"></label></p>
+  <p><label><input id="calor" type="checkbox"> Sol direto, festa longa ou bebida comprada quente</label></p>
+  <p id="conta" aria-live="polite" style="font-weight:700">20 pessoas: cerca de 20 kg de gelo (4 sacos de 5 kg).</p>
+  <p><a id="enviar" href="https://wa.me/?text=Quanto%20gelo%20comprar%20para%20a%20festa%3A%20https%3A%2F%2Fbielcamacho.github.io%2Fachadinhos%2Fpin%2Fgelo-para-festa.html%20(p%C3%A1gina%20com%20publicidade)">Mandar a conta no WhatsApp</a></p>
+  <script>
+  (function () {
+    var pessoas = document.getElementById('pessoas'), calor = document.getElementById('calor'),
+        conta = document.getElementById('conta'), enviar = document.getElementById('enviar');
+    function calcular() {
+      var n = Math.min(500, Math.max(1, Math.round(Number(pessoas.value)) || 1));
+      var kg = Math.ceil(n * (calor.checked ? 1.5 : 1)), sacos = Math.ceil(kg / 5);
+      var texto = n + (n === 1 ? ' pessoa' : ' pessoas') + ': cerca de ' + kg + ' kg de gelo (' +
+                  sacos + (sacos === 1 ? ' saco' : ' sacos') + ' de 5 kg).';
+      conta.textContent = texto;
+      enviar.href = 'https://wa.me/?text=' + encodeURIComponent('Gelo para a festa. ' + texto +
+        ' Faça a sua conta (página com publicidade): https://bielcamacho.github.io/achadinhos/pin/gelo-para-festa.html');
+    }
+    pessoas.addEventListener('input', calcular);
+    calor.addEventListener('change', calcular);
+    calcular();
+  })();
+  </script>
   <h2>Tabela rápida (1 kg por pessoa)</h2>
   <ul>
     <li>10 pessoas: 10 kg, ou 2 sacos de 5 kg.</li>
