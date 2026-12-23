@@ -3,69 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Achadinhos Baratos | Os mais vendidos da Shopee, todo dia</title>
-<meta name="description" content="Canais grátis no Telegram com os produtos mais vendidos da Shopee: casa, beleza, moda, mãe e bebê, ferramentas e tech.">
+<title>Achadinhos Baratos | Casa, beleza, moda, bebê e ferramentas</title>
+<meta name="description" content="Achados baratos e úteis para casa, beleza, moda, mãe e bebê, ferramentas e tecnologia. Ofertas novas todo dia em um canal grátis no Telegram.">
+<meta name="theme-color" content="#B91C1C">
+<link rel="canonical" href="https://bielcamacho.github.io/achadinhos/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://bielcamacho.github.io/achadinhos/">
 <meta property="og:title" content="Achadinhos Baratos">
-<meta property="og:description" content="Os mais vendidos da Shopee, todo dia. Entre grátis no seu canal favorito.">
-<meta property="og:image" content="img/logo.png">
+<meta property="og:description" content="Ofertas novas todo dia em um canal grátis no Telegram. Contém link de afiliado.">
+<meta property="og:image" content="https://bielcamacho.github.io/achadinhos/img/logo.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="img/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Achadinhos Baratos","url":"https://bielcamacho.github.io/achadinhos/","inLanguage":"pt-BR"}</script>
 <style>
-  :root { --ink:#111827; --muted:#6b7280; --yellow:#FDE047; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink);
-         min-height:100vh; background:linear-gradient(160deg,#B91C1C 0%,#EA580C 55%,#F97316 100%); padding:32px 16px 48px; }
-  .wrap { max-width:480px; margin:0 auto; text-align:center; }
-  .avatar { width:104px; height:104px; border-radius:50%; border:4px solid #fff; box-shadow:0 8px 24px rgba(0,0,0,.25); }
-  h1 { color:#fff; font-size:26px; font-weight:900; margin-top:14px; letter-spacing:.3px; }
-  .sub { color:rgba(255,255,255,.92); font-size:15px; margin-top:6px; }
-  .proof { display:inline-block; margin-top:14px; background:var(--yellow); color:var(--ink); font-weight:800;
-           font-size:13px; padding:6px 14px; border-radius:999px; }
-  .list { margin-top:26px; display:grid; gap:12px; }
-  a.card { display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--ink); background:#fff;
-           border-radius:18px; padding:12px 16px 12px 12px; box-shadow:0 6px 18px rgba(0,0,0,.18);
-           transition:transform .12s ease, box-shadow .12s ease; text-align:left; }
-  a.card:active, a.card:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.25); }
-  a.card img { width:52px; height:52px; border-radius:50%; flex:none; }
-  .t { font-weight:800; font-size:16px; }
-  .d { color:var(--muted); font-size:13px; margin-top:2px; }
-  .go { margin-left:auto; background:#229ED9; color:#fff; font-weight:800; font-size:12px; padding:7px 12px; border-radius:999px; white-space:nowrap; }
-  a.card.main { border:3px solid var(--yellow); }
-  .how { margin-top:28px; background:rgba(0,0,0,.18); color:#fff; border-radius:18px; padding:18px; text-align:left; font-size:14px; line-height:1.55; }
-  .how b { color:var(--yellow); }
-  footer { margin-top:22px; color:rgba(255,255,255,.85); font-size:12px; line-height:1.5; }
+  body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:#111827; line-height:1.45;
+         min-height:100vh; background:#B91C1C linear-gradient(160deg,#B91C1C 0%,#C2410C 100%); padding:20px 16px 32px; }
+  .wrap { max-width:440px; margin:0 auto; text-align:center; color:#fff; }
+  .avatar { width:80px; height:80px; border-radius:50%; border:3px solid #fff; background:#fff; }
+  h1 { font-size:26px; font-weight:900; margin-top:8px; }
+  .sub { font-size:15px; margin-top:4px; }
+  .hero { background:#fff; color:#111827; border-radius:18px; padding:18px; margin-top:16px; }
+  .hero h2 { font-size:18px; font-weight:800; }
+  .hero p { font-size:14px; margin-top:4px; color:#374151; }
+  .cta { display:block; margin-top:14px; min-height:54px; padding:15px 12px; border-radius:999px; background:#FDE047;
+         color:#111827; font-size:17px; font-weight:900; text-decoration:none; border:2px solid #111827; }
+  .hero .aviso { font-size:13px; font-weight:700; color:#111827; margin-top:10px; }
+  .preview { display:inline-block; margin-top:4px; padding:10px; color:#1D4ED8; font-size:14px; font-weight:700; }
+  h3 { font-size:14px; font-weight:800; margin:22px 0 10px; }
+  .nichos { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .nichos a { display:flex; align-items:center; justify-content:center; gap:6px; height:100%; min-height:48px; padding:8px;
+              border-radius:12px; background:#fff; color:#111827; font-size:13px; font-weight:700; text-decoration:none; }
+  a:focus-visible { outline:3px solid #FDE047; outline-offset:2px; }
+  .hero a:focus-visible { outline-color:#1D4ED8; }
+  .info { margin-top:22px; background:rgba(0,0,0,.25); border-radius:14px; padding:14px; text-align:left; font-size:13px; }
+  .info p + p { margin-top:8px; }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <img class="avatar" src="img/logo.png" alt="Achadinhos Baratos">
+  <img class="avatar" src="img/logo.png" width="80" height="80" alt="">
   <h1>Achadinhos Baratos</h1>
-  <p class="sub">Os mais vendidos da Shopee, garimpados todo dia.</p>
-  <span class="proof">Ofertas novas às 7h, 8h, 9h, 12h, 13h, 19h, 20h e 21h</span>
+  <p class="sub">Achados para casa, beleza, moda, bebê, ferramentas e tecnologia.</p>
 
-  <nav class="list">
-    <a class="card main" href="https://t.me/achadinhosbaratosdodia">
-      <img src="img/logo.png" alt=""><div><div class="t">Achadinhos do Dia</div><div class="d">Todas as categorias. Comece por aqui</div></div><span class="go">ENTRAR</span></a>
-    <a class="card" href="https://t.me/achadinhoscasaecozinhabr">
-      <img src="img/logo-casa.png" alt=""><div><div class="t">Casa e Cozinha</div><div class="d">Organização, utilidades e decoração</div></div><span class="go">ENTRAR</span></a>
-    <a class="card" href="https://t.me/achadinhosdebeleza_br">
-      <img src="img/logo-beleza.png" alt=""><div><div class="t">Beleza</div><div class="d">Maquiagem, perfumes e skincare</div></div><span class="go">ENTRAR</span></a>
-    <a class="card" href="https://t.me/achadinhosmodafemininabr">
-      <img src="img/logo-moda.png" alt=""><div><div class="t">Moda Feminina</div><div class="d">Vestidos, conjuntos e básicos</div></div><span class="go">ENTRAR</span></a>
-    <a class="card" href="https://t.me/achadinhosmaeebebe">
-      <img src="img/logo-bebe.png" alt=""><div><div class="t">Mãe e Bebê</div><div class="d">Enxoval, brinquedos e cuidados</div></div><span class="go">ENTRAR</span></a>
-    <a class="card" href="https://t.me/achadinhosferramentasbr">
-      <img src="img/logo-ferramentas.png" alt=""><div><div class="t">Ferramentas e Carro</div><div class="d">Kits, parafusadeiras e acessórios</div></div><span class="go">ENTRAR</span></a>
-    <a class="card" href="https://t.me/achadinhostechcelular">
-      <img src="img/logo-tech.png" alt=""><div><div class="t">Tech e Celular</div><div class="d">Fones, carregadores e gadgets</div></div><span class="go">ENTRAR</span></a>
-  </nav>
-
-  <section class="how">
-    <b>Como funciona:</b> você entra grátis no canal, vê a oferta e compra direto na Shopee, com o pagamento, a entrega e a garantia da própria Shopee. Sem cadastro aqui e sem taxa extra.
+  <section class="hero">
+    <h2>Canal principal: todas as categorias</h2>
+    <p>Achados novos todo dia.</p>
+    <a class="cta" href="https://t.me/achadinhosbaratosdodia">Entrar no canal grátis do Telegram</a>
+    <p class="aviso">Contém link de afiliado. Preço sujeito a alteração.</p>
+    <a class="preview" href="https://t.me/s/achadinhosbaratosdodia">Ver os posts antes de entrar</a>
   </section>
 
-  <footer>
-    Não somos loja. Divulgamos produtos da Shopee e podemos receber comissão pelas compras feitas nos links, sem custo extra para você.<br>
-    Preços e estoque podem mudar a qualquer momento.
+  <!-- Nichos pausados até a Shopee aprovar o cadastro: tirar "hidden" ao religar -->
+  <nav aria-labelledby="categorias" hidden>
+    <h3 id="categorias">Prefere uma categoria só?</h3>
+    <ul class="nichos">
+      <li><a href="https://t.me/achadinhoscasaecozinhabr"><span aria-hidden="true">🏠</span>Casa e Cozinha</a></li>
+      <li><a href="https://t.me/achadinhosdebeleza_br"><span aria-hidden="true">💄</span>Beleza</a></li>
+      <li><a href="https://t.me/achadinhosmodafemininabr"><span aria-hidden="true">👗</span>Moda Feminina</a></li>
+      <li><a href="https://t.me/achadinhosmaeebebe"><span aria-hidden="true">👶</span>Mãe e Bebê</a></li>
+      <li><a href="https://t.me/achadinhosferramentasbr"><span aria-hidden="true">🔧</span>Ferramentas e Carro</a></li>
+      <li><a href="https://t.me/achadinhostechcelular"><span aria-hidden="true">📱</span>Tech e Celular</a></li>
+    </ul>
+  </nav>
+
+  <footer class="info">
+    <p><strong>Como funciona:</strong> você entra no canal, vê o achado e, se quiser, abre o link e compra na própria Shopee. Não há cadastro nesta página.</p>
+    <p><strong>Não somos a Shopee</strong> e não somos loja. Somos um canal independente, afiliado do programa: podemos receber comissão pelas compras feitas nos links.</p>
+    <p>Preços e estoque podem mudar a qualquer momento. Vale o que aparece no anúncio.</p>
   </footer>
 </main>
 </body>
