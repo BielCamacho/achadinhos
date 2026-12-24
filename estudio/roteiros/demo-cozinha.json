@@ -1,0 +1,62 @@
+{
+  "voz": "pf_dora",
+  "velocidade": 1.12,
+  "musica": "original",
+  "fontes": {
+    "tomate": {"commons": "File:Slow Motion Salad - Sony FS700.webm"},
+    "legumes": {"commons": "File:Slow Motion Salad - Sony FS700.webm"},
+    "mistura": {"commons": "File:Cuisine au wok au Sun Sep (Beynost).webm"},
+    "pessego": {"commons": "File:Slow Motion Salad - Sony FS700.webm"},
+    "cozinha": {"commons": "File:Cuisine au wok au Sun Sep (Beynost).webm"}
+  },
+  "blocos": [
+    {
+      "narracao": "Sua cozinha está te fazendo perder tempo?",
+      "titulo": {"estilo": "gancho", "texto": "Perde tempo na cozinha?"},
+      "efeito": "impacto",
+      "cortes": [
+        {"fonte": "tomate", "movimento": "punch", "inicio": 2},
+        {"fonte": "legumes", "movimento": "zoom_in", "transicao": "zoom", "inicio": 3}
+      ]
+    },
+    {
+      "narracao": "Primeiro: use uma tábua grande. A comida para de fugir.",
+      "titulo": {"estilo": "selo", "numero": 1, "texto": "Tábua grande"},
+      "efeito": "impacto",
+      "cortes": [
+        {"fonte": "legumes", "movimento": "pan_dir", "transicao": "flash", "inicio": 8},
+        {"fonte": "tomate", "movimento": "zoom_out", "transicao": "whip", "inicio": 9},
+        {"fonte": "pessego", "movimento": "punch", "inicio": 2, "efeito": "pop"}
+      ]
+    },
+    {
+      "narracao": "Segundo: faca afiada corta sem força, e escorrega menos.",
+      "titulo": {"estilo": "selo", "numero": 2, "texto": "Faca afiada"},
+      "efeito": "ding",
+      "cortes": [
+        {"fonte": "tomate", "movimento": "zoom_in", "transicao": "circulo", "inicio": 14},
+        {"fonte": "pessego", "movimento": "pan_esq", "transicao": "whip", "inicio": 7},
+        {"fonte": "legumes", "movimento": "tremor", "inicio": 12, "efeito": "clique"}
+      ]
+    },
+    {
+      "narracao": "Terceiro: pique tudo antes e guarde em potes.",
+      "titulo": {"estilo": "selo", "numero": 3, "texto": "Pique antes"},
+      "efeito": "ding",
+      "cortes": [
+        {"fonte": "mistura", "movimento": "punch", "transicao": "faixa", "inicio": 1},
+        {"fonte": "legumes", "movimento": "pan_cima", "transicao": "zoom", "inicio": 5},
+        {"fonte": "mistura", "movimento": "zoom_in", "transicao": "whip", "inicio": 7}
+      ]
+    },
+    {
+      "narracao": "Quer mais achadinhos de cozinha? O link está no perfil.",
+      "titulo": {"estilo": "cta", "texto": "Link no perfil", "rodape": "Contém link de afiliado · Preço sujeito a alteração"},
+      "efeito": "impacto",
+      "cortes": [
+        {"fonte": "cozinha", "movimento": "zoom_in", "transicao": "circulo"},
+        {"fonte": "tomate", "movimento": "punch", "transicao": "flash", "inicio": 5}
+      ]
+    }
+  ]
+}
