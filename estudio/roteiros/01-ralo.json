@@ -37,14 +37,14 @@
     {
       "narracao": "Você só vira no lixo.",
       "cortes": [
-        {"fonte": "mao", "inicio": 1.0, "movimento": "zoom_in", "som": 0.4},
-        {"fonte": "lixo", "inicio": 1.7, "movimento": "zoom_in", "som": 0.5}
+        {"fonte": "lixo", "inicio": 0.9, "movimento": "zoom_in", "som": 0.5}
       ]
     },
     {
       "narracao": "Tem mais achados de casa no link do perfil.",
       "cortes": [
-        {"fonte": "lixo", "inicio": 5.2, "movimento": "zoom_in", "efeito": "ding"}
+        {"fonte": "lixo", "inicio": 5.2, "movimento": "zoom_in", "efeito": "ding"},
+        {"fonte": "mao", "inicio": 5.6, "movimento": "zoom_in"}
       ]
     },
     {
