@@ -171,7 +171,7 @@ def renderizar(blocos, fontes, total_quadros, pasta, destino, aviso=""):
                     titulo.desenhar(quadro, corte["de"] + n - inicio_bloco)
                 quadro.paste(selo, (48, 290), selo)
                 if faixa_aviso:
-                    visual.colar(quadro, faixa_aviso, visual.CENTRO_X, 1310)
+                    visual.colar(quadro, faixa_aviso, visual.CENTRO_X, 1410)
                 legenda.desenhar(quadro, (corte["de"] + n) / FPS)
                 codificador.stdin.write(quadro.tobytes())
             anterior = base

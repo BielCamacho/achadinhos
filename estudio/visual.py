@@ -131,7 +131,7 @@ def sombra_fixa():
     coluna = Image.new("L", (1, A), 0)
     for y in range(A):
         topo = max(0, 1 - y / 560) * 110
-        meio = max(0, 1 - abs(y - 1130) / 260) * 100
+        meio = max(0, 1 - abs(y - 1270) / 260) * 100
         coluna.putpixel((0, y), int(max(topo, meio)))
     camada = Image.new("RGBA", (L, A), (0, 0, 0, 0))
     camada.putalpha(coluna.resize((L, A)))
@@ -193,7 +193,8 @@ class Titulo:
         self.primeiro = primeiro
         self.itens = []  # (camada, cy, atraso em quadros)
         if estilo == "gancho":
-            self.itens.append((caixas(dados["texto"], 120, AMARELO, ESCURO, giro=3), 600, 0))
+            camada = caixas(dados["texto"], int(dados.get("tamanho", 120)), AMARELO, ESCURO, giro=3)
+            self.itens.append((camada, int(dados.get("y", 600)), 0))
         elif estilo == "selo":
             if dados.get("numero") is not None:
                 self.itens.append((circulo_numero(dados["numero"]), 420, 0))
@@ -220,7 +221,7 @@ class Titulo:
 
 class Legenda:
     """Até 3 palavras por vez, a falada em destaque."""
-    Y = 1130
+    Y = 1270  # abaixo do assunto, que fica no meio da tela
 
     def __init__(self, palavras):
         self.grupos, atual = [], []
