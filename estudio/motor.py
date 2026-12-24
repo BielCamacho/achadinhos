@@ -166,6 +166,8 @@ def conferir(destino, total, blocos, creditos, avisos, voz, saida):
     cortes = [(c["ate"] - c["de"]) / FPS for b in blocos for c in b["cortes"]]
     if abs(lufs + 14) > 1:
         avisos.append(f"volume fora do alvo: {lufs} LUFS")
+    if pico > -1:
+        avisos.append(f"pico alto demais: {pico} dBTP")
     if total > 60:
         avisos.append("passou de 60 s")
     real = visual.duracao_de(destino)

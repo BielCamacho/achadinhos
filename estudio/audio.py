@@ -34,10 +34,10 @@ def salvar_wav(caminho, dados, taxa=SR):
         w.writeframes(pcm.tobytes())
 
 
-def ler_audio(caminho, canais=1):
+def ler_audio(caminho, canais=1, taxa=SR):
     bruto = subprocess.run(
         ["ffmpeg", "-loglevel", "error", "-i", str(caminho), "-f", "f32le",
-         "-ac", str(canais), "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+         "-ac", str(canais), "-ar", str(taxa), "-"], capture_output=True, check=True).stdout
     dados = np.frombuffer(bruto, dtype="<f4").copy()
     return dados if canais == 1 else dados.reshape(-1, canais)
 
@@ -71,7 +71,9 @@ def tempos(texto, wav, duracao, avisos):
             from faster_whisper import WhisperModel
             _ouvido = WhisperModel("small", device="cpu", compute_type="int8",
                                    download_root=str(CACHE / "whisper"))
-        trechos, _ = _ouvido.transcribe(str(wav), language="pt", word_timestamps=True, beam_size=5)
+        # manda as amostras prontas (16 kHz): a leitura de arquivo da biblioteca quebra com o PyAV novo
+        trechos, _ = _ouvido.transcribe(ler_audio(wav, taxa=16000), language="pt",
+                                        word_timestamps=True, beam_size=5)
         ouvidas = [(w.word, w.start, w.end) for t in trechos for w in (t.words or [])]
     except Exception as erro:  # sem o alinhador o vídeo ainda sai; o relatório avisa
         avisos.append(f"alinhador falhou, tempo estimado: {erro}")
@@ -234,7 +236,7 @@ def medir(arquivo):
 
 def normalizar(entrada, saida):
     m = medir(entrada)
-    filtro = ("loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:"
+    filtro = ("loudnorm=I=-14:TP=-2.5:LRA=11:linear=true:"  # folga: o AAC sobe o pico em ~1 dB
               f"measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
               f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:"
               f"offset={m['target_offset']}")
