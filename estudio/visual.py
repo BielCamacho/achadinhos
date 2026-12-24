@@ -197,7 +197,8 @@ class Titulo:
         elif estilo == "selo":
             if dados.get("numero") is not None:
                 self.itens.append((circulo_numero(dados["numero"]), 420, 0))
-            self.itens.append((caixas(dados["texto"], 92, BRANCO, ESCURO, giro=-2), 610, 4))
+            camada = caixas(dados["texto"], 92, BRANCO, ESCURO, giro=-2)
+            self.itens.append((camada, 520 + camada.height / 2, 4))  # sempre abaixo do número
         elif estilo == "cta":
             self.itens.append((caixas(dados["texto"], 100, VERMELHO, BRANCO, giro=2), 560, 0))
         else:
@@ -271,6 +272,20 @@ class Legenda:
             colar(quadro, amarela if ativa else branca, x + largura * entrada / 2, self.Y,
                   entrada * (1.1 if ativa else 1.0))
             x += (largura + 34) * entrada
+
+
+def faixa_aviso(texto):
+    """Aviso fixo e discreto (ex.: cena feita com IA), logo abaixo da legenda."""
+    f = fonte(30, "Bold")
+    d = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    linhas = _quebrar(d, texto, f, LARGURA_TEXTO - 60)
+    largura = int(max(d.textlength(l, font=f) for l in linhas)) + 50
+    camada = Image.new("RGBA", (largura, 40 * len(linhas) + 24), (0, 0, 0, 0))
+    d = ImageDraw.Draw(camada)
+    d.rounded_rectangle((0, 0, camada.width - 1, camada.height - 1), radius=22, fill=(0, 0, 0, 165))
+    for i, linha in enumerate(linhas):
+        d.text((camada.width / 2, 32 + 40 * i), linha, font=f, fill=BRANCO, anchor="mm")
+    return camada
 
 
 def selo_publicidade():

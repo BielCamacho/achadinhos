@@ -48,7 +48,8 @@ def montar_linha(roteiro, voz, pasta, avisos):
     for i, bloco in enumerate(roteiro["blocos"]):
         som, wav = audio.narrar(bloco["narracao"], voz, velocidade, pasta, f"fala{i}")
         fala = len(som) / audio.SR
-        sobra = 1.0 if i == len(roteiro["blocos"]) - 1 else 0.1
+        ultimo = i == len(roteiro["blocos"]) - 1
+        sobra = 1.0 if ultimo and not roteiro.get("loop") else 0.1
         dur = math.ceil((fala + sobra) / MEIO_TEMPO) * MEIO_TEMPO
         dur = max(1.0, dur)
         palavras = [(p, t + a, t + b) for p, a, b in audio.tempos(bloco["narracao"], wav, fala, avisos)]
@@ -74,7 +75,25 @@ def montar_linha(roteiro, voz, pasta, avisos):
     return blocos, t
 
 
-def montar_audio(roteiro, blocos, total, pasta, creditos, avisos):
+def som_do_clipe(arquivo, corte, avisos):
+    """Som natural do próprio clipe no trecho do corte, com entrada e saída suaves."""
+    dur = (corte["ate"] - corte["de"]) / FPS
+    try:
+        som = audio.ler_audio(arquivo)
+    except subprocess.CalledProcessError:
+        avisos.append(f"clipe sem som: {arquivo.name}")
+        return np.zeros(1)
+    sobra = visual.duracao_de(arquivo) - dur - 0.2  # mesma conta de visual.quadros
+    ini = int((float(corte.get("inicio", 0)) % sobra if sobra > 0 else 0) * audio.SR)
+    trecho = som[ini:ini + int(dur * audio.SR)].copy()
+    borda = min(int(0.03 * audio.SR), len(trecho) // 2)
+    if borda:
+        trecho[:borda] *= np.linspace(0, 1, borda)
+        trecho[-borda:] *= np.linspace(1, 0, borda)
+    return trecho
+
+
+def montar_audio(roteiro, blocos, fontes, total, pasta, creditos, avisos):
     n = int(total * audio.SR)
     voz, efeitos = np.zeros(n), np.zeros(n)
     drop = blocos[1]["t"] if len(blocos) > 1 else 0.0
@@ -102,20 +121,23 @@ def montar_audio(roteiro, blocos, total, pasta, creditos, avisos):
             audio.somar(efeitos, audio.efeito(bloco["efeito"]), bloco["t"], 0.45)
         for j, corte in enumerate(bloco["cortes"]):
             quando = corte["de"] / FPS
+            if corte.get("som") and corte["fonte"] in fontes:
+                audio.somar(efeitos, som_do_clipe(fontes[corte["fonte"]], corte, avisos),
+                            quando, float(corte["som"]))
             if corte.get("efeito"):
                 audio.somar(efeitos, audio.efeito(corte["efeito"]), quando, 0.40)
             elif i or j:
                 audio.somar(efeitos, audio.efeito("whoosh"), quando - 0.12, 0.30)
 
     musica = faixa[:n] * audio.abaixar_sob_voz(voz)[:n] * 0.34
-    fim = int(0.5 * audio.SR)
+    fim = int((0.03 if roteiro.get("loop") else 0.5) * audio.SR)  # em loop a música não some no fim
     musica[-fim:] *= np.linspace(1, 0, fim)
-    mistura = np.tanh((voz + musica + efeitos) * 1.1) * 0.9  # limitador suave
+    mistura = np.tanh((voz + musica + efeitos) * 1.5) * 0.9  # limitador suave
     audio.salvar_wav(pasta / "mistura.wav", np.stack([mistura, mistura], axis=1))
     audio.normalizar(pasta / "mistura.wav", pasta / "final.wav")
 
 
-def renderizar(blocos, fontes, total_quadros, pasta, destino):
+def renderizar(blocos, fontes, total_quadros, pasta, destino, aviso=""):
     codificador = subprocess.Popen([
         "ffmpeg", "-y", "-loglevel", "error",
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{A}", "-r", str(FPS), "-i", "-",
@@ -126,6 +148,7 @@ def renderizar(blocos, fontes, total_quadros, pasta, destino):
     ], stdin=subprocess.PIPE)
 
     sombra, selo = visual.sombra_fixa(), visual.selo_publicidade()
+    faixa_aviso = visual.faixa_aviso(aviso) if aviso else None
     reserva = list(fontes.values())
     anterior, contador = None, 0
     for i, bloco in enumerate(blocos):
@@ -147,6 +170,8 @@ def renderizar(blocos, fontes, total_quadros, pasta, destino):
                 if titulo:
                     titulo.desenhar(quadro, corte["de"] + n - inicio_bloco)
                 quadro.paste(selo, (48, 290), selo)
+                if faixa_aviso:
+                    visual.colar(quadro, faixa_aviso, visual.CENTRO_X, 1310)
                 legenda.desenhar(quadro, (corte["de"] + n) / FPS)
                 codificador.stdin.write(quadro.tobytes())
             anterior = base
@@ -210,8 +235,8 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         pasta = Path(tmp)
         blocos, total = montar_linha(roteiro, voz, pasta, avisos)
-        montar_audio(roteiro, blocos, total, pasta, creditos, avisos)
-        renderizar(blocos, fontes, round(total * FPS), pasta, destino)
+        montar_audio(roteiro, blocos, fontes, total, pasta, creditos, avisos)
+        renderizar(blocos, fontes, round(total * FPS), pasta, destino, roteiro.get("aviso", ""))
     conferir(destino, total, blocos, creditos, avisos, voz, args.saida)
 
 
