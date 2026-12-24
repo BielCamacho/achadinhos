@@ -1,0 +1,116 @@
+{
+  "base": "https://bielcamacho.github.io/achadinhos/",
+  "por_dia": 1,
+  "pastas": {
+    "Fim de ano e verão": "feed.xml",
+    "Compras sem cilada": "feed.xml",
+    "Volta às aulas": "feed.xml",
+    "Casa organizada": "feed.xml"
+  },
+  "itens": [
+    {
+      "slug": "trocar-presente-de-natal",
+      "pasta": "Fim de ano e verão",
+      "titulo": "Trocar presente de Natal: quando a loja é obrigada?",
+      "descricao": "Presente não serviu? Compra pela internet tem 7 dias para desistir. Na loja física, a troca por tamanho ou cor segue a política da loja. Com defeito, há prazo para reclamar. Publicidade: a página convida para um canal com links de afiliado.",
+      "arte": "Presente de Natal não serviu?",
+      "pontos": ["Internet: 7 dias para desistir", "Loja física: vale a regra da loja", "Defeito: 30 ou 90 dias para reclamar"]
+    },
+    {
+      "slug": "gelo-para-festa",
+      "pasta": "Fim de ano e verão",
+      "titulo": "Quanto gelo por pessoa para festa e Réveillon",
+      "descricao": "Quantos kg de gelo comprar para festa ou churrasco no calor: comece com 1 kg por pessoa. Tabela de 10 a 50 convidados e como fazer o gelo render. Publicidade: a página convida para um canal com links de afiliado.",
+      "arte": "Quanto gelo comprar para a festa?",
+      "pontos": ["1 kg por pessoa em dia quente", "20 pessoas: 4 sacos de 5 kg", "Sol forte pede mais"]
+    },
+    {
+      "slug": "guardar-enfeites-de-natal",
+      "pasta": "Fim de ano e verão",
+      "titulo": "Como guardar enfeites de Natal para o ano que vem",
+      "descricao": "Como guardar árvore, bolas e luzes de Natal: caixas numeradas, lista no celular e cuidados com peças frágeis. Publicidade: a página convida para um canal com links de afiliado.",
+      "arte": "Guarde o Natal sem virar bagunça",
+      "pontos": ["Numere as caixas", "Anote o conteúdo no celular", "Pesado embaixo, frágil em cima"]
+    },
+    {
+      "slug": "datas-de-promocao-2027",
+      "pasta": "Compras sem cilada",
+      "titulo": "Datas de promoção 2027: calendário de compras",
+      "descricao": "Calendário de promoções 2027: datas duplas, Dia do Consumidor, Dia das Mães, Black Friday em 26 de novembro e como saber se o preço caiu mesmo. Publicidade: a página convida para um canal com links de afiliado.",
+      "arte": "Datas de promoção em 2027",
+      "pontos": ["Datas duplas: 1/1 a 12/12", "15/3: Dia do Consumidor", "26/11: Black Friday"]
+    },
+    {
+      "slug": "lista-de-material-escolar",
+      "pasta": "Volta às aulas",
+      "titulo": "Material escolar: o que a escola particular não pode pedir",
+      "descricao": "Lista de material escolar 2027: a escola particular não pode exigir material de uso coletivo, segundo a Lei 12.886/2013. Veja exemplos e como conferir a sua lista. Publicidade: a página convida para um canal com links de afiliado.",
+      "arte": "O que a escola particular não pode pedir",
+      "pontos": ["Itens de limpeza", "Giz e apagador", "Cartucho de impressora"]
+    },
+    {
+      "slug": "camisetas-de-uniforme",
+      "pasta": "Volta às aulas",
+      "titulo": "Quantas camisetas de uniforme escolar comprar",
+      "descricao": "Uniforme escolar na volta às aulas: faça a conta de camisetas pela rotina de lavar e secar roupa da sua casa. Publicidade: a página convida para um canal com links de afiliado.",
+      "arte": "Quantas camisetas de uniforme comprar?",
+      "pontos": ["Lava no fim de semana: 6", "Lava quarta e sábado: 5", "Lava todo dia: 3"]
+    },
+    {
+      "slug": "casa-antes-de-viajar",
+      "pasta": "Fim de ano e verão",
+      "titulo": "Checklist: o que fazer em casa antes de viajar",
+      "descricao": "Lista para as férias: o que fazer três dias antes, na véspera e na hora de sair com comida, geladeira, lixo, roupa e plantas. Publicidade: a página convida para um canal com links de afiliado.",
+      "arte": "Vai viajar? Feche a casa sem correria",
+      "pontos": ["3 dias antes: comida e roupa", "Véspera: geladeira e plantas", "Na saída: lixo, louça e janelas"]
+    },
+    {
+      "slug": "taxa-para-liberar-encomenda",
+      "pasta": "Compras sem cilada",
+      "titulo": "Taxa para liberar encomenda é golpe? Como conferir",
+      "descricao": "Recebeu SMS ou WhatsApp pedindo taxa para liberar um pacote? Não clique. Veja como conferir a entrega no app da loja e o que fazer se já pagou. Publicidade: a página convida para um canal com links de afiliado.",
+      "arte": "Cobraram taxa para liberar encomenda?",
+      "pontos": ["Não clique no link", "Confira no app da loja", "Pagou? Fale com o banco"]
+    },
+    {
+      "slug": "marmitas-com-travas",
+      "pasta": "Casa organizada",
+      "titulo": "Potes para marmita: como escolher para a semana",
+      "descricao": "Marmita da semana: quantos potes, qual tamanho e o que conferir antes de levar ao freezer e ao micro-ondas. Publicidade: a página convida para um canal com links de afiliado.",
+      "arte": "Como escolher potes para marmita",
+      "pontos": ["Um pote por refeição", "Tamanho da sua porção", "Confira freezer e micro-ondas"]
+    },
+    {
+      "slug": "tigelas-de-vidro-com-tampa",
+      "pasta": "Casa organizada",
+      "titulo": "Como organizar a geladeira com potes e tigelas",
+      "descricao": "Geladeira organizada: deixe as sobras à vista, anote a data e confira se a tigela de vidro com tampa vai ao freezer e ao micro-ondas. Publicidade: a página convida para um canal com links de afiliado.",
+      "arte": "Geladeira em ordem",
+      "pontos": ["Potes transparentes", "Data na tampa", "O mais antigo na frente"]
+    },
+    {
+      "slug": "organizador-colmeia",
+      "pasta": "Casa organizada",
+      "titulo": "Organizador colmeia para gaveta: como escolher",
+      "descricao": "Gaveta de meias e roupas íntimas organizada: o que medir antes de escolher um organizador colmeia e como arrumar as peças. Publicidade: a página convida para um canal com links de afiliado.",
+      "arte": "Gaveta organizada com colmeia",
+      "pontos": ["Meça a gaveta por dentro", "Meça a peça dobrada", "Confira se a gaveta fecha"]
+    },
+    {
+      "slug": "sapateira-9-prateleiras",
+      "pasta": "Casa organizada",
+      "titulo": "Sapateira para pouco espaço: como escolher",
+      "descricao": "Sapateira para quarto ou entrada pequena: o que medir e como calcular quantos pares cabem. Publicidade: a página convida para um canal com links de afiliado.",
+      "arte": "Sapateira para pouco espaço",
+      "pontos": ["Meça o canto", "Meça o maior sapato", "Calcule os pares por prateleira"]
+    },
+    {
+      "slug": "short-jeans-cintura-alta",
+      "pasta": "Compras sem cilada",
+      "titulo": "Como saber o tamanho do short jeans feminino",
+      "descricao": "Antes de comprar short jeans de cintura alta pela internet: meça cintura e quadril e compare com a tabela do anúncio. Publicidade: a página convida para um canal com links de afiliado.",
+      "arte": "Qual é o seu tamanho de short jeans?",
+      "pontos": ["Meça a cintura", "Meça o quadril", "Compare com a tabela do anúncio"]
+    }
+  ]
+}
