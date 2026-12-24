@@ -29,6 +29,10 @@ FINAL_EM = 15.0
 X, LARGURA_UTIL = 100, 880
 # Área segura: nada importante acima de y=288 (15%) nem abaixo de y=1536 (20%).
 LIMITE_MB = 3.0
+# No vídeo, o aviso abre a descrição e o fecho aponta para o perfil (compliance, 24/12).
+AVISO_PIN = "Publicidade: a página convida para um canal com links de afiliado."
+FECHO_VIDEO = ("Guia grátis pelo link no perfil do canal. "
+               "A página do guia convida para um canal com links de afiliado.")
 
 
 def bloco(texto, arquivo, altura, maior, menor, cor, fundo=None):
@@ -112,8 +116,11 @@ def gerar(item, numero, destino):
         raise SystemExit(f"ERRO: {arquivo.name} passou de {LIMITE_MB} MB")
 
     # texto para colar na publicação (título e descrição aprovados)
+    if AVISO_PIN not in item["descricao"]:
+        raise SystemExit(f"ERRO: a descrição de {item['slug']} não tem o aviso esperado")
+    resumo = item["descricao"].replace(AVISO_PIN, "").strip()
     (destino / f"{item['slug']}.txt").write_text(
-        f"{item['titulo']}\n\n{item['descricao']}\n", encoding="utf-8")
+        f"{item['titulo']}\n\nPublicidade. {resumo} {FECHO_VIDEO}\n", encoding="utf-8")
 
 
 def main():

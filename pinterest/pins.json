@@ -12,9 +12,9 @@
       "slug": "trocar-presente-de-natal",
       "pasta": "Fim de ano e verão",
       "titulo": "Trocar presente de Natal: quando a loja é obrigada?",
-      "descricao": "Presente não serviu? Compra pela internet tem 7 dias para desistir. Na loja física, a troca por tamanho ou cor segue a política da loja. Com defeito, há prazo para reclamar. Publicidade: a página convida para um canal com links de afiliado.",
+      "descricao": "Presente não serviu? Compra pela internet tem 7 dias, contados da entrega, para desistir. Na loja física, a troca por tamanho ou cor segue a política da loja. Com defeito, há prazo para reclamar. Publicidade: a página convida para um canal com links de afiliado.",
       "arte": "Presente de Natal não serviu?",
-      "pontos": ["Internet: 7 dias para desistir", "Loja física: vale a regra da loja", "Defeito: 30 ou 90 dias para reclamar"]
+      "pontos": ["Internet: 7 dias desde a entrega", "Loja sem defeito: vale a regra dela", "Defeito: 30 ou 90 dias para reclamar"]
     },
     {
       "slug": "gelo-para-festa",
