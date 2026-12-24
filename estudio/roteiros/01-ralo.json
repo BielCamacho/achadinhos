@@ -8,12 +8,13 @@
     "entupida": {"arquivo": "estudio/clipes/Debris_floating_in_clogged_drain_ade3be99.mp4", "licenca": "cena gerada por nós no Google Flow (IA)"},
     "cano": {"arquivo": "estudio/clipes/Rice_falling_in_narrow_passage_69b8c61b.mp4", "licenca": "cena gerada por nós no Google Flow (IA)"},
     "prato": {"arquivo": "estudio/clipes/Rinsing_food_scraps_into_sink_257a31f6.mp4", "licenca": "cena gerada por nós no Google Flow (IA)"},
-    "mao": {"arquivo": "estudio/clipes/Hand_lifts_strainer_from_drain_4eb7139e.mp4", "licenca": "cena gerada por nós no Google Flow (IA)"}
+    "mao": {"arquivo": "estudio/clipes/Hand_lifts_strainer_from_drain_4eb7139e.mp4", "licenca": "cena gerada por nós no Google Flow (IA)"},
+    "lixo": {"arquivo": "estudio/clipes/Hand_emptying_strainer_into_bag_7f1d78e1.mp4", "licenca": "cena gerada por nós no Google Flow (IA)"}
   },
   "blocos": [
     {
       "narracao": "O arroz de ontem pode estar aqui embaixo.",
-      "titulo": {"estilo": "gancho", "texto": "Cadê o arroz de ontem?"},
+      "titulo": {"estilo": "gancho", "texto": "Cadê o arroz de ontem?", "tamanho": 72, "y": 450},
       "cortes": [
         {"fonte": "entupida", "inicio": 3.7, "movimento": "zoom_in", "som": 0.5},
         {"fonte": "cano", "inicio": 1.6, "movimento": "zoom_in", "transicao": "zoom", "som": 0.4}
@@ -36,13 +37,14 @@
     {
       "narracao": "Você só vira no lixo.",
       "cortes": [
-        {"fonte": "mao", "inicio": 1.0, "movimento": "zoom_in", "som": 0.4}
+        {"fonte": "mao", "inicio": 1.0, "movimento": "zoom_in", "som": 0.4},
+        {"fonte": "lixo", "inicio": 1.7, "movimento": "zoom_in", "som": 0.5}
       ]
     },
     {
-      "narracao": "Tem opções no link do perfil.",
+      "narracao": "Tem mais achados de casa no link do perfil.",
       "cortes": [
-        {"fonte": "mao", "inicio": 5.3, "movimento": "zoom_in", "efeito": "ding"}
+        {"fonte": "lixo", "inicio": 5.2, "movimento": "zoom_in", "efeito": "ding"}
       ]
     },
     {
