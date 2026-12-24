@@ -3,7 +3,7 @@
   "velocidade": 1.1,
   "musica": "original",
   "loop": true,
-  "aviso": "Cena ilustrativa feita com IA. Não é o produto anunciado.",
+  "aviso": "Cenas ilustrativas feitas com IA. Não mostram produto à venda.",
   "fontes": {
     "entupida": {"arquivo": "estudio/clipes/Debris_floating_in_clogged_drain_ade3be99.mp4", "licenca": "cena gerada por nós no Google Flow (IA)"},
     "cano": {"arquivo": "estudio/clipes/Rice_falling_in_narrow_passage_69b8c61b.mp4", "licenca": "cena gerada por nós no Google Flow (IA)"},
@@ -24,11 +24,11 @@
       "narracao": "Ele gruda na gordura, e a água demora.",
       "cortes": [
         {"fonte": "cano", "inicio": 4.6, "movimento": "punch", "som": 0.35},
-        {"fonte": "entupida", "inicio": 0.4, "movimento": "zoom_in", "som": 0.35}
+        {"fonte": "entupida", "inicio": 2.3, "movimento": "zoom_in", "som": 0.35}
       ]
     },
     {
-      "narracao": "Com a peneirinha, o resto para em cima.",
+      "narracao": "Com a peneirinha, a sobra maior fica em cima.",
       "cortes": [
         {"fonte": "prato", "inicio": 1.4, "movimento": "zoom_in", "transicao": "whip", "som": 0.45},
         {"fonte": "prato", "inicio": 5.4, "movimento": "punch", "som": 0.4}
@@ -37,20 +37,21 @@
     {
       "narracao": "Você só vira no lixo.",
       "cortes": [
-        {"fonte": "lixo", "inicio": 0.9, "movimento": "zoom_in", "som": 0.5}
+        {"fonte": "mao", "inicio": 1.0, "movimento": "zoom_in", "som": 0.4},
+        {"fonte": "lixo", "inicio": 1.7, "movimento": "zoom_in", "som": 0.5}
       ]
     },
     {
-      "narracao": "Tem mais achados de casa no link do perfil.",
+      "narracao": "Tem outros achados de casa no link do perfil.",
       "cortes": [
         {"fonte": "lixo", "inicio": 5.2, "movimento": "zoom_in", "efeito": "ding"},
-        {"fonte": "mao", "inicio": 5.6, "movimento": "zoom_in"}
+        {"fonte": "lixo", "inicio": 6.2, "movimento": "punch"}
       ]
     },
     {
       "narracao": "Porque, sem ela...",
       "cortes": [
-        {"fonte": "entupida", "inicio": 2.3, "movimento": "zoom_in", "som": 0.45}
+        {"fonte": "entupida", "inicio": 1.7, "movimento": "zoom_out", "som": 0.45}
       ]
     }
   ]
