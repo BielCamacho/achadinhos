@@ -63,6 +63,15 @@ jobs:
           name: previa-short
           path: saida
           if-no-files-found: error
+      # sem zip: abre direto no navegador
+      - uses: actions/upload-artifact@v7
+        with:
+          path: saida/*-folha.png
+          archive: false
+      - uses: actions/upload-artifact@v7
+        with:
+          path: saida/*.mp4
+          archive: false
 
   gravar:
     needs: gerar
