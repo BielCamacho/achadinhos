@@ -1,0 +1,60 @@
+name: Videos dos guias
+
+# Só manual. Não publica em rede nenhuma: apenas gera os MP4.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "previa = baixar como artefato; valer = gravar em video/ no site"
+        type: choice
+        options: [previa, valer]
+        default: previa
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: videos-guias
+  cancel-in-progress: false
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    env:
+      MODO: ${{ inputs.modo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Instalar Pillow, fonte e ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-montserrat fontconfig
+          command -v ffmpeg >/dev/null || sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet --break-system-packages pillow
+      - name: Gerar os vídeos
+        run: python3 pinterest/videos.py "$MODO"
+      - name: Guardar a prévia para conferência
+        if: env.MODO == 'previa'
+        uses: actions/upload-artifact@v4
+        with:
+          name: previa-videos
+          path: _previa/video
+      - name: Gravar no site
+        if: env.MODO == 'valer'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "robo-ofertas"
+          git config user.email "robo-ofertas@users.noreply.github.com"
+          git add video
+          if git diff --cached --quiet; then
+            echo "Nada novo."
+          else
+            git commit -q -m "videos dos guias"
+            git pull --rebase -q
+            git push -q
+            # commit feito pelo robô pode não disparar o Pages: pede a montagem
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "AVISO: conferir se o Pages atualizou"
+          fi
